@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Khoa học tự nhiên 6</title>
+  <style>
+    /* Bảng màu chủ đạo giống khối 9: Nền xanh nhạt - Chữ xanh đậm #10265C - Nút vàng đậm #FFC400 - Điểm nhấn hồng đậm #B31059 */
+    :root {
+      --bg-black: #EEF6FF;
+      --surface-dark: #FFFFFF;
+      --surface-card: #FFFFFF;
+      --surface-light: #FFFFFF;
+      --gold: #FFC400;
+      --gold-hover: #E5B000;
+      --gold-soft: #FFF8D6;
+      --pink: #B31059;
+      --pink-hover: #940C49;
+      --text-white: #10265C;
+      --text-muted: #475D8A;
+      --text-dark: #10265C;
+      --border-dark: #C8DCF5;
+      --ok-bg: #DCFCE7;
+      --ok-border: #16A34A;
+      --ok-text: #14532D;
+      --err-bg: #FFE4E6;
+      --err-border: #E11D48;
+      --err-text: #881337;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      font-size: 17px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--pink);
+      outline-offset: 2px;
+    }
+
+    /* Thanh điều hướng trên cùng */
+    .topbar {
+      background: linear-gradient(90deg, #10265C 0%, #1D3E8A 65%, #B31059 100%);
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 3px 12px rgba(16, 38, 92, 0.14);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 19px;
+      cursor: pointer;
+      text-align: left;
+      min-height: 44px;
+    }
+
+    .brand-badge {
+      background: var(--gold);
+      color: #10265C;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #E0EEFF 100%);
+      border: 2px solid #9EC2F0;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: 0 6px 20px rgba(16, 38, 92, 0.08);
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 30px;
+      }
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 900;
+      color: #10265C;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Nút bấm */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: #10265C;
+      box-shadow: 0 3px 10px rgba(255, 196, 0, 0.35);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background-color: var(--gold-hover);
+    }
+
+    .btn-white {
+      background-color: var(--pink);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(179, 16, 89, 0.25);
+    }
+
+    .btn-white:hover:not(:disabled) {
+      background-color: var(--pink-hover);
+    }
+
+    .btn-outline {
+      background-color: #FFFFFF;
+      color: #10265C;
+      border-color: var(--border-dark);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: #10265C;
+      background-color: #F4F9FF;
+    }
+
+    .topbar .btn-outline {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .topbar .btn-outline:hover:not(:disabled) {
+      background-color: #FFFFFF;
+      color: #10265C;
+      border-color: #FFFFFF;
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 6px 14px;
+      font-size: 15px;
+    }
+
+    /* Lưới 4 nhóm câu hỏi */
+    .groups-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .groups-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .group-card {
+      background-color: var(--surface-card);
+      border: 2px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 14px rgba(16, 38, 92, 0.06);
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .group-card:hover {
+      border-color: var(--pink);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(16, 38, 92, 0.1);
+    }
+
+    .group-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .group-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #10265C;
+      margin-bottom: 4px;
+    }
+
+    .group-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .score-pill {
+      background-color: #FCE7F3;
+      border: 1.5px solid #F472B6;
+      color: var(--pink);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: #DCE9FA;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background-color: var(--gold);
+      transition: width 0.25s ease;
+    }
+
+    /* Khung làm bài */
+    .quiz-box {
+      background-color: var(--surface-card);
+      border: 2px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(16, 38, 92, 0.07);
+    }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      background-color: #E0EEFF;
+      color: #10265C;
+      border: 1.5px solid #B5D2F8;
+    }
+
+    .q-text {
+      font-size: 19px;
+      font-weight: 700;
+      color: #10265C;
+      white-space: pre-line;
+      margin: 16px 0;
+    }
+
+    /* Hộp minh họa thước đo (SVG nền trắng tương phản cao) */
+    .ruler-gallery {
+      background-color: #F8FBFF;
+      color: #10265C;
+      border: 2px solid #9EC2F0;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    .ruler-gallery-title {
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 12px;
+      color: #10265C;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .ruler-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .ruler-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .ruler-item {
+      border: 1.5px solid #C8DCF5;
+      border-radius: 10px;
+      padding: 10px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ruler-label {
+      font-weight: 800;
+      font-size: 15px;
+      color: #10265C;
+    }
+
+    /* Lựa chọn Trắc nghiệm (Nhóm 0) */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-dark);
+      background-color: #F8FBFF;
+      color: #10265C;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: #10265C;
+      background-color: #EBF4FF;
+    }
+
+    .opt-btn.selected {
+      border-color: #D97706;
+      background-color: var(--gold-soft);
+      color: #10265C;
+      font-weight: 800;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--ok-border);
+      background-color: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--err-border);
+      background-color: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .opt-key {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 2px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Đúng / Sai (Nhóm 1) */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tf-row {
+      background-color: #F8FBFF;
+      border: 2px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .tf-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .tf-row.correct {
+      border-color: var(--ok-border);
+      background-color: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .tf-row.wrong {
+      border-color: var(--err-border);
+      background-color: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-choice {
+      min-width: 78px;
+      min-height: 42px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border-dark);
+      background-color: #FFFFFF;
+      color: #10265C;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tf-choice.active {
+      background-color: var(--gold);
+      color: #10265C;
+      border-color: #D97706;
+    }
+
+    /* Trả lời ngắn & Tự luận (Nhóm 2 & 3) */
+    .short-input {
+      width: 100%;
+      max-width: 480px;
+      min-height: 50px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid #9EC2F0;
+      background-color: #FFFFFF;
+      color: #10265C;
+      font-weight: 700;
+    }
+
+    .short-input:focus {
+      border-color: #10265C;
+    }
+
+    .essay-input {
+      width: 100%;
+      min-height: 110px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid #9EC2F0;
+      background-color: #FFFFFF;
+      color: #10265C;
+      resize: vertical;
+    }
+
+    /* Phản hồi lời giải */
+    .feedback {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid;
+      white-space: pre-line;
+    }
+
+    .feedback.ok {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .feedback.err {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .feedback.guide {
+      background-color: #FFFBEB;
+      border-color: #F59E0B;
+      color: #78350F;
+    }
+
+    .self-rate {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed #F59E0B;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Màn hình tổng kết */
+    .summary-card {
+      background-color: var(--surface-card);
+      border: 2px solid #9EC2F0;
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(16, 38, 92, 0.08);
+    }
+
+    .summary-score {
+      font-size: 44px;
+      font-weight: 900;
+      color: var(--pink);
+      margin: 10px 0;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    /* Màn hình nhập Họ tên & Lớp */
+    .login-card {
+      max-width: 500px;
+      margin: 28px auto;
+      background-color: var(--surface-card);
+      border: 2px solid #9EC2F0;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: 0 8px 24px rgba(16, 38, 92, 0.1);
+    }
+
+    .login-card h2 {
+      font-size: 24px;
+      font-weight: 900;
+      color: #10265C;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .login-card p {
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 800;
+      color: #10265C;
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid #9EC2F0;
+      background-color: #F8FBFF;
+      color: #10265C;
+      font-weight: 700;
+    }
+
+    .form-control:focus {
+      border-color: #10265C;
+      background-color: #FFFFFF;
+    }
+
+    .form-error {
+      color: var(--err-text);
+      background-color: var(--err-bg);
+      border: 1.5px solid var(--err-border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .student-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      color: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU GỐC NGUYÊN BẢN (4 NHÓM: 0-TRẮC NGHIỆM, 1-ĐÚNG/SAI, 2-TRẢ LỜI NGẮN, 3-TỰ LUẬN)
+    // =========================================================================
+    const RAW_DATA = [
+      [
+        {"q":"Đơn vị cơ bản của chiều dài trong hệ SI là gì?","o":["Kilôgam (kg)","Mét (m)","Độ Celsius (°C)","Giây (s)"],"k":1,"w":"Mét là đơn vị cơ bản của chiều dài. Kilôgam đo khối lượng, giây đo thời gian.","img":false,"t":0,"n":1},
+        {"q":"Trong các đơn vị đo dưới đây, đơn vị không dùng để đo độ dài là:","o":["m.","dm².","cm.","mm."],"k":1,"w":"dm² là đơn vị diện tích, còn dm là đơn vị chiều dài.","img":false,"t":0,"n":2},
+        {"q":"Lựa chọn loại thước nào trong hình phù hợp để đo chiều rộng phòng học?","o":["Thước kẻ.","Thước cuộn.","Thước dây.","Thước kẹp."],"k":1,"w":"Thước cuộn dài, dễ kéo thẳng khi đo phòng học.","img":true,"t":0,"n":3},
+        {"q":"Lựa chọn loại thước nào trong hình phù hợp để đo vòng eo con người?","o":["Thước kẻ.","Thước cuộn.","Thước dây.","Thước kẹp."],"k":2,"w":"Thước dây mềm, ôm sát đường cong của vòng eo.","img":true,"t":0,"n":4},
+        {"q":"Cho các bước đo độ dài gồm:\n(1) Đặt thước dọc theo chiều dài cần đo, vạch số 0 của thước ngang với một đầu của vật.\n(2) Ước lượng chiều dài cần đo để chọn thước đo thích hợp\n(3) Đọc kết quả theo vạch chia gần nhất với đầu kia của vật\n(4) Ghi kết quả đo theo ĐCNN của thước\n(5) Mắt nhìn theo hướng vuông góc với cạnh thước ở đầu kia của vật\nĐể đo chính xác độ dài của vật ta cần thực hiện theo thứ tự nào sau đây?","o":["(2), (1), (5), (3), (4).","(3), (2), (1), (4), (5).","(2), (1), (3), (4), (5).","(2), (3), (1), (5), (4)."],"k":0,"w":"Ước lượng, đặt thước, đặt mắt, đọc rồi ghi kết quả theo độ chia nhỏ nhất.","img":false,"t":0,"n":5},
+        {"q":"Dụng cụ và đơn vị cơ bản dùng để đo thời gian là gì?","o":["Nhiệt kế và giờ (h)","Đồng hồ và mét (m)","Đồng hồ và giây (s)","Cân và giây (s)"],"k":2,"w":"Đồng hồ đo thời gian. Giây có kí hiệu s.","img":false,"t":0,"n":6},
+        {"q":"Đơn vị cơ bản đo thời gian trong hệ thống đo lường hợp pháp ở nước ta là:","o":["Giờ.","Ngày.","Phút.","Giây."],"k":3,"w":"Giờ, ngày và phút đều quy đổi được về giây.","img":false,"t":0,"n":7},
+        {"q":"Đâu không phải là đơn vị đo thời gian?","o":["Inch.","Giờ.","Ngày.","Thế kỉ."],"k":0,"w":"Inch là đơn vị chiều dài.","img":false,"t":0,"n":8},
+        {"q":"Để xác định thành tích của một vận động viên chạy 200 m người ta phải sử dụng loại đồng hồ nào sau đây?","o":["Đồng hồ quả lắc.","Đồng hồ bấm giây.","Đồng hồ treo tường.","Đồng hồ để bàn."],"k":1,"w":"Đồng hồ bấm giây cho phép ghi đúng khoảng thời gian từ xuất phát đến về đích.","img":false,"t":0,"n":9},
+        {"q":"Sắp xếp các thao tác sau theo đúng thứ tự khi thực hiện đo thời gian bằng đồng hồ bấm giây: a) Nhấn nút start (bắt đầu) để bắt đầu tính thời gian. b) Nhấn nút stop (dừng) đúng thời điểm kết thúc hành động. c) Nhấn nút reset (thiết lập) để đưa đồng hồ về số 0 trước khi tiến hành đo.","o":["b – a – c.","a – b – c.","c – b – a.","c – a – b."],"k":3,"w":"Đưa về 0, bắt đầu tính giờ rồi dừng khi kết thúc.","img":false,"t":0,"n":10},
+        {"q":"Chọn cách ghép đúng giữa loại đồng hồ và công dụng. 1. Đồng hồ treo tường 2. Đồng hồ cát 3. Đồng hồ bấm giây A. Đo thời gian thi đấu thể thao. B. Theo dõi thời gian của sự kiện không cần độ chính xác cao bằng dòng cát chảy. C. Xem giờ hằng ngày.","o":["1 – B, 2 – C, 3 – A.","1 – C, 2 – B, 3 – A.","1 – A, 2 – C, 3 – B.","1 – B, 2 – A, 3 – C."],"k":1,"w":"Đồng hồ treo tường để xem giờ, đồng hồ cát đo một khoảng thời gian, đồng hồ bấm giây dùng trong thi đấu.","img":false,"t":0,"n":11},
+        {"q":"Vật liệu nào sau đây không dẫn điện?","o":["Gốm.","Nhôm.","Đồng.","Sắt."],"k":0,"w":"Gốm khô thông thường cách điện, ba vật liệu còn lại là kim loại dẫn điện.","img":false,"t":0,"n":12},
+        {"q":"Trong các vật liệu sau, vật liệu nào dẫn điện tốt?","o":["Thủy tinh.","Kim loại.","Cao su.","Gốm."],"k":1,"w":"Kim loại thường dẫn điện tốt nên được dùng làm lõi dây điện.","img":false,"t":0,"n":13},
+        {"q":"Thủy tinh có tính chất gì?","o":["Tính dẫn điện, dẫn nhiệt, dễ bị ăn mòn, bị gỉ.","Có tính dẻo và đàn hồi.","Không dẫn điện, dẫn nhiệt kém, ít bị ăn mòn và không bị gỉ.","Cả 3 đáp án trên."],"k":2,"w":"Thủy tinh thông thường cách điện, dẫn nhiệt kém và không bị gỉ như sắt.","img":false,"t":0,"n":14},
+        {"q":"Vật liệu gỗ có những tính chất nào sau đây?","o":["Mềm dẻo, dẫn điện, trong suốt.","Bền, dễ tạo hình, dễ cháy.","Cứng, dễ uốn, dẫn nhiệt.","Đàn hồi, dễ uốn, dễ cháy."],"k":1,"w":"Gỗ có thể cưa, đục để tạo hình và gỗ khô dễ cháy.","img":false,"t":0,"n":15},
+        {"q":"Cây mía là nguyên liệu chính để sản xuất:","o":["Muối ăn.","Nước mắm.","Dầu ăn.","Đường ăn."],"k":3,"w":"Nước mía chứa nhiều đường, có thể được cô đặc để kết tinh đường.","img":false,"t":0,"n":16},
+        {"q":"Đá vôi không được dùng để:","o":["Đập nhỏ để làm đường, bê tông.","Làm thực phẩm.","Sản xuất vôi sống.","Chế biến thành chất độn (bột nhẹ) dùng trong sản xuất cao su, xà phòng."],"k":1,"w":"Đá vôi khai thác dùng trong xây dựng và sản xuất, không dùng trực tiếp làm thức ăn.","img":false,"t":0,"n":17},
+        {"q":"Nguyên liệu nào sau đây được sử dụng trong lò nung vôi?","o":["Đá vôi.","Đất sét.","Cát.","Gạch."],"k":0,"w":"Đá vôi được nung để sản xuất vôi sống.","img":false,"t":0,"n":18},
+        {"q":"Quặng bauxite là nguyên liệu sản xuất kim loại nào?","o":["Nhôm","Bạc","Sắt","Đồng"],"k":0,"w":"Quặng bauxite là nguyên liệu chính để sản xuất nhôm.","img":false,"t":0,"n":19},
+        {"q":"Vì sao mưa acid có thể làm hư hại các tượng đá vôi để ngoài trời?","o":["Vì đá vôi có tính chất xốp nên dễ bị hao mòn.","Vì đá vôi tan trong acid, tạo bọt khí.","Vì đá vôi dễ ngấm nước.","Tất cả các phương án trên đều sai."],"k":1,"w":"Acid phản ứng với calcium carbonate trong đá vôi, giải phóng khí CO₂ và làm mòn đá.","img":false,"t":0,"n":20},
+        {"q":"Khí nào cần được cung cấp đủ để duy trì sự cháy của nhiên liệu thông thường?","o":["Carbon dioxide","Oxygen","Hơi nước","Nitrogen"],"k":1,"w":"Oxygen trong không khí duy trì sự cháy của nhiên liệu thông thường.","img":false,"t":0,"n":21},
+        {"q":"Khi món ăn chỉ cần sôi nhẹ, cách dùng nhiên liệu nào tiết kiệm?","o":["Để lửa trùm ra ngoài đáy nồi","Mở thêm bếp bên cạnh","Luôn để lửa lớn nhất","Giảm lửa vừa đủ duy trì sôi nhẹ"],"k":3,"w":"Khi món ăn đã sôi, lửa vừa đủ giúp hạn chế nhiệt thất thoát.","img":false,"t":0,"n":22},
+        {"q":"Đơn vị cấu trúc cơ bản của mọi cơ thể sống là gì?","o":["Tế bào","Mô","Cơ quan","Hệ cơ quan"],"k":0,"w":"Mọi cơ thể sống đều được cấu tạo từ một hoặc nhiều tế bào.","img":false,"t":0,"n":23},
+        {"q":"Thành phần nào bao bọc tế bào chất và tham gia trao đổi chất với môi trường?","o":["Nhân","Lục lạp","Không bào","Màng tế bào"],"k":3,"w":"Màng tế bào bao bọc tế bào chất và kiểm soát các chất ra vào.","img":false,"t":0,"n":24},
+        {"q":"Đối tượng nào là một cơ thể sống?","o":["Cốc nước","Hòn đá","Chiếc bàn gỗ","Cây đậu đang nảy mầm"],"k":3,"w":"Cây đậu trao đổi chất và sinh trưởng. Bàn gỗ đã qua chế tạo không còn là cơ thể sống.","img":false,"t":0,"n":25},
+        {"q":"Sinh vật nào là cơ thể đơn bào?","o":["Con kiến","Trùng giày","Cá chép","Cây ngô"],"k":1,"w":"Một tế bào trùng giày đảm nhiệm các hoạt động sống của cơ thể.","img":false,"t":0,"n":26},
+        {"q":"Cho các sinh vật sau:\n(1) Tảo lục Chlorella (4) Tảo vòng\n(2) Vi khuẩn lam đơn bào (5) Cây thông\n(3) Con bướm\nCác sinh vật đơn bào là?","o":["(1), (2).","(5), (3).","(1), (4).","(2), (4)."],"k":0,"w":"Chlorella và vi khuẩn lam đơn bào chỉ gồm một tế bào. Tảo vòng, bướm và thông là sinh vật đa bào.","img":false,"t":0,"n":27},
+        {"q":"Cơ thể sinh vật có khả năng thực hiện các quá trình sống cơ bản nào?\n(1) Cảm ứng và vận động (4) Hô hấp\n(2) Sinh trưởng (5) Bài tiết\n(3) Dinh dưỡng (6) Sinh sản","o":["(2), (3), (4), (6).","(1), (3), (5), (6).","(2), (3), (4), (5), (6).","(1), (2), (3), (4), (5), (6)."],"k":3,"w":"Cả sáu nhóm quá trình đều là các hoạt động sống cơ bản.","img":false,"t":0,"n":28},
+        {"q":"Các cơ thể sinh vật dưới đây, nhóm nào là cơ thể đa bào?","o":["Tảo silic, rêu, ếch, vi khuẩn.","Vi khuẩn, giun đất, ếch.","Rêu, ếch, chim sâu.","Trùng roi, cây ổi, bắp cải."],"k":2,"w":"Rêu, ếch và chim sâu đều có cơ thể gồm nhiều tế bào.","img":false,"t":0,"n":29},
+        {"q":"Ba thành phần chính trong mô hình chung của tế bào là gì?","o":["Màng tế bào, không bào, lục lạp","Thành tế bào, nhân, lục lạp","Thành tế bào, màng nhân, không bào","Màng tế bào, tế bào chất, nhân hoặc vùng nhân"],"k":3,"w":"Nhân hoặc vùng nhân chứa vật chất di truyền. Lục lạp chỉ có ở một số tế bào.","img":false,"t":0,"n":30},
+        {"q":"Nhóm nào chỉ gồm sinh vật đơn bào?","o":["Vi khuẩn, trùng roi, trùng biến hình","Trùng giày, giun đất, vi khuẩn","Cá, mèo, trùng roi","Cây lúa, người, trùng giày"],"k":0,"w":"Mỗi sinh vật trong nhóm này có cơ thể chỉ gồm một tế bào.","img":false,"t":0,"n":31},
+        {"q":"Khi đầu kia của vật nằm giữa hai vạch, em đọc theo vạch nào?","o":["Vạch gần đầu vật nhất","Vạch nhỏ hơn trong mọi trường hợp","Vạch cuối thước","Vạch lớn hơn trong mọi trường hợp"],"k":0,"w":"Đọc theo vạch gần đầu vật nhất để giảm sai lệch.","img":false,"t":0,"n":32},
+        {"q":"Muốn đo đường kính ngoài của viên bi khoảng 2 cm đến 0,1 mm, dụng cụ nào phù hợp nhất?","o":["Thước dây chia 1 cm","Thước thẳng chia 1 mm","Thước kẹp chia 0,1 mm","Thước cuộn chia 5 mm"],"k":2,"w":"Thước kẹp có độ chia 0,1 mm và hai mỏ đo phù hợp với mặt cong của viên bi.","img":false,"t":0,"n":33},
+        {"q":"Trình tự dùng đồng hồ bấm giây đang lưu kết quả cũ là gì?","o":["Start → Reset → Stop","Reset → Start → Stop","Reset → Stop → Start","Stop → Start → Reset"],"k":1,"w":"Xóa kết quả cũ, bắt đầu rồi dừng đo.","img":false,"t":0,"n":34},
+        {"q":"Một bạn chạy 100 m trong giờ thể dục. Ước lượng và dụng cụ nào hợp lí nhất?","o":["Khoảng 20 s, đồng hồ chỉ hiện giờ và phút","Khoảng 20 phút, đồng hồ treo tường","Khoảng 20 s, đồng hồ bấm giây","Khoảng 2 s, đồng hồ bấm giây"],"k":2,"w":"Chạy 100 m thường mất vài chục giây, cần đồng hồ bấm giây.","img":false,"t":0,"n":35},
+        {"q":"Cặp vật liệu và đặc điểm nào đúng?","o":["Gỗ trong suốt, dùng làm kính","Cao su dễ vỡ, dùng làm bát","Thủy tinh đàn hồi, dùng làm lốp xe","Gốm sứ cứng, giòn, dùng làm bát đĩa"],"k":3,"w":"Gốm sứ giữ hình dạng tốt nhưng dễ vỡ khi va đập mạnh.","img":false,"t":0,"n":36},
+        {"q":"Đá vôi sau khi đập nhỏ thường được dùng vào việc gì?","o":["Dệt vải","Kéo thành dây điện","Làm đường, làm bê tông","Chế tạo lõi bút chì"],"k":2,"w":"Đá vôi đập nhỏ dùng làm vật liệu xây dựng.","img":false,"t":0,"n":37},
+        {"q":"Yếu tố nào cần tăng để cùng một lượng nhiên liệu rắn tiếp xúc nhiều hơn với không khí?","o":["Diện tích bề mặt tiếp xúc","Độ chặt của khối nhiên liệu","Độ ẩm của nhiên liệu","Lượng nước phủ bề mặt"],"k":0,"w":"Diện tích bề mặt càng lớn thì càng nhiều phần của nhiên liệu tiếp xúc được với không khí.","img":false,"t":0,"n":38},
+        {"q":"Thói quen nào giúp tiết kiệm nhiên liệu khi nấu ăn?","o":["Luôn đun ở mức lửa lớn nhất","Giữ bếp cháy giữa hai lần nấu cách nhau lâu","Bật bếp rồi mới đi mua rau","Chuẩn bị đủ nguyên liệu trước khi bật bếp"],"k":3,"w":"Chuẩn bị trước giúp tránh để bếp cháy trong lúc chờ.","img":false,"t":0,"n":39},
+        {"q":"Phát biểu nào đúng về tế bào?","o":["Mỗi tế bào gồm nhiều cơ thể","Chỉ động vật mới có tế bào","Tế bào không trao đổi chất","Tế bào là đơn vị cơ bản của sự sống"],"k":3,"w":"Tế bào là đơn vị cấu tạo và chức năng cơ bản của cơ thể sống.","img":false,"t":0,"n":40},
+        {"q":"Vùng nằm giữa màng tế bào và nhân ở tế bào nhân thực được gọi là gì?","o":["Màng nhân","Tế bào chất","Thành tế bào","Vùng nhân"],"k":1,"w":"Tế bào chất nằm bên trong màng tế bào và bên ngoài nhân.","img":false,"t":0,"n":41},
+        {"q":"Đối tượng nào có thể tự thực hiện các quá trình sống cơ bản?","o":["Chậu sứ","Cây sen trong ao","Hoa sen bằng giấy","Viên sỏi"],"k":1,"w":"Cây sen có thể trao đổi chất, sinh trưởng và sinh sản.","img":false,"t":0,"n":42},
+        {"q":"Đặc điểm nào của cơ thể đa bào là đúng?","o":["Nhiều tế bào phối hợp thực hiện các hoạt động sống","Chỉ một tế bào thực hiện mọi hoạt động sống của cơ thể","Các tế bào không phối hợp với nhau","Mọi tế bào đều có cùng một chức năng"],"k":0,"w":"Ở cơ thể đa bào, các tế bào có thể đảm nhiệm những chức năng khác nhau và phối hợp với nhau.","img":false,"t":0,"n":43}
+      ],
+      [
+        {"q":"Khi cân một túi gạo.","o":["Đơn vị cơ bản đo khối lượng là kg.","Có thể dùng cân có giới hạn đo 2 kg để cân một lần túi gạo 5 kg."],"k":"ĐS","w":"Kilôgam là đơn vị cơ bản đo khối lượng. Túi 5 kg vượt giới hạn 2 kg của cân.","t":1,"n":1},
+        {"q":"Một cốc nước lẫn cát và muối đã tan.","o":["Lọc qua giấy thích hợp có thể giữ lại cát.","Muối đã tan cũng bị giữ trên giấy lọc."],"k":"ĐS","w":"Giấy lọc giữ hạt cát. Muối đã hòa tan đi qua giấy cùng với nước.","t":1,"n":2},
+        {"q":"Quan sát tế bào thần kinh có nhiều nhánh và tế bào biểu bì lá có nhiều cạnh.","o":["Các nhánh giúp tế bào thần kinh liên hệ với các tế bào khác.","Dạng nhiều cạnh giúp các tế bào biểu bì xếp khít để bảo vệ lá.","Tế bào hồng cầu trưởng thành ở người hình đĩa, không nhân, lõm hai mặt, có chức năng vận chuyển oxygen."],"k":"ĐĐĐ","w":"Nhánh thần kinh giúp liên hệ, các tế bào biểu bì xếp khít giúp bảo vệ. Hồng cầu trưởng thành ở người có dạng đĩa lõm hai mặt, không nhân và vận chuyển oxygen.","t":1,"n":3},
+        {"q":"Tế bào X có vùng nhân chưa có màng bao, tế bào Y có nhân được màng nhân bao bọc.","o":["X thuộc loại nhân thực.","Y thuộc loại nhân thực."],"k":"SĐ","w":"X không có màng nhân nên là tế bào nhân sơ. Y có màng nhân nên là tế bào nhân thực.","t":1,"n":4},
+        {"q":"Trong hai mẫu tế bào động vật và thực vật, tế bào A có lục lạp, thành tế bào và không bào lớn.","o":["Tế bào A là tế bào thực vật","Tế bào A là tế bào động vật"],"k":"ĐS","w":"Lục lạp, thành tế bào và không bào lớn là dấu hiệu của tế bào thực vật trong hai mẫu này.","t":1,"n":5},
+        {"q":"Khi dùng cân đồng hồ.","o":["Đặt vật lên đĩa rồi mới chỉnh kim về 0.","Khi đọc số chỉ, mắt nhìn vuông góc với mặt cân tại đầu kim."],"k":"SĐ","w":"Phải chỉnh kim về 0 khi đĩa cân trống. Nhìn vuông góc giúp tránh đọc lệch.","t":1,"n":6},
+        {"q":"Dầu ăn và nước đã tách thành hai lớp.","o":["Có thể dùng phương pháp chiết để tách hai lớp.","Dùng giấy lọc thông thường sẽ giữ lại hoàn toàn dầu như giữ hạt cát."],"k":"ĐS","w":"Chiết tách hai lớp chất lỏng không hòa tan vào nhau. Giấy lọc thông thường không giữ hết dầu như giữ cát.","t":1,"n":7},
+        {"q":"Trứng ếch có thể thấy bằng mắt thường, còn tế bào vi khuẩn cần kính hiển vi.","o":["Hai loại tế bào này có kích thước bằng nhau.","Một số tế bào đủ lớn để quan sát bằng mắt thường."],"k":"SĐ","w":"Trứng ếch lớn hơn nhiều so với tế bào vi khuẩn thông thường, nên có thể nhìn thấy bằng mắt thường.","t":1,"n":8},
+        {"q":"So sánh tế bào thịt lá xanh với tế bào niêm mạc miệng người.","o":["Cả hai đều thuộc loại nhân thực.","Cả hai đều có lục lạp để quang hợp."],"k":"ĐS","w":"Cả hai đều có nhân được màng nhân bao bọc. Tế bào niêm mạc miệng người không có lục lạp.","t":1,"n":9},
+        {"q":"Trong buổi đo khối lượng học sinh lớp 6.","o":["Có thể dùng cân y tế có giới hạn đo 150 kg cho bạn nặng khoảng 40 kg.","Nên ước lượng khối lượng trước khi chọn cân."],"k":"ĐĐ","w":"Ước lượng giúp chọn cân có giới hạn đo và độ chia phù hợp. 40 kg nằm trong giới hạn 150 kg.","t":1,"n":10},
+        {"q":"Muốn thu muối rắn từ nước muối trong.","o":["Chỉ cần để yên vài phút cho muối đã tan lắng xuống.","Có thể cô cạn để nước bay hơi và thu muối."],"k":"SĐ","w":"Muối đã tan không tự lắng sau vài phút. Cô cạn làm nước bay hơi và để lại muối.","t":1,"n":11},
+        {"q":"Khi so sánh tế bào trứng cá nhìn thấy được với hồng cầu người.","o":["Hồng cầu cũng dễ thấy riêng lẻ bằng mắt thường.","Kích thước tế bào có thể khác nhau tùy loại."],"k":"SĐ","w":"Hồng cầu người rất nhỏ, cần kính hiển vi để quan sát riêng lẻ. Một số tế bào trứng cá lớn hơn nhiều.","t":1,"n":12},
+        {"q":"So sánh tế bào thực vật trưởng thành điển hình với tế bào động vật.","o":["Thành tế bào giúp tế bào thực vật giữ hình dạng ổn định.","Không bào trung tâm lớn là đặc điểm thường gặp của tế bào thực vật trưởng thành."],"k":"ĐĐ","w":"Thành tế bào nâng đỡ và định hình. Không bào trung tâm lớn thường chiếm phần lớn thể tích tế bào thực vật trưởng thành.","t":1,"n":13}
+      ],
+      [
+        {"q":"Nhiệt độ là gì?","w":"Nhiệt độ là số đo mức độ nóng, lạnh của vật.","k":[],"t":2,"n":1},
+        {"q":"Dụng cụ đo đại lượng nhiệt độ gọi là gì?","w":"Nhiệt kế","k":["nhiệt kế"],"t":2,"n":2},
+        {"q":"Biểu đồ thành phần không khí có ba phần 78%, 21% và 1%. Giá trị nào ứng với oxygen?","w":"21%","k":["21","21%"],"t":2,"n":3},
+        {"q":"Vì sao cần giữ không khí trong lớp thông thoáng khi có nhiều người học?","w":"Thông gió giúp bổ sung không khí giàu oxygen hơn, giảm tích tụ CO₂ và làm lớp học bớt ngột ngạt.","k":[],"t":2,"n":4},
+        {"q":"Bữa trưa có cơm, rau luộc và dầu thực vật. Theo em nên chọn thêm cá hay khoai để bổ sung nguồn đạm (protein) chính?","w":"Cá","k":["cá","cá cung cấp đạm"],"t":2,"n":5},
+        {"q":"Trong bữa ăn trên, cá bổ sung protein. Protein có vai trò chính gì đối với sự phát triển của cơ thể?","w":"Protein giúp xây dựng và sửa chữa mô, giúp cơ thể lớn lên.","k":[],"t":2,"n":6},
+        {"q":"Một tế bào tăng kích thước và khối lượng nhưng chưa phân chia. Đó là quá trình gì?","w":"Sự lớn lên của tế bào","k":["sự lớn lên","lớn lên","sinh trưởng","sự sinh trưởng","sinh trưởng của tế bào"],"t":2,"n":7},
+        {"q":"Nhờ quá trình nào với môi trường mà tế bào lớn lên?","w":"Trao đổi chất với môi trường. Tế bào lấy các chất cần thiết để tạo thêm chất tế bào và lớn lên.","k":[],"t":2,"n":8},
+        {"q":"Điền từ thích hợp. Nhiệt độ là số đo độ nóng, … của vật.","w":"Lạnh","k":["lạnh"],"t":2,"n":9},
+        {"q":"Viết kí hiệu của đơn vị độ Celsius.","w":"°C","k":["°C","℃"],"t":2,"n":10},
+        {"q":"Trong 100 L không khí có khoảng 21 L oxygen. Trong 200 L không khí cùng thành phần có khoảng bao nhiêu lít oxygen?","w":"42 L. Lượng oxygen là 200 × 21 : 100 = 42 L.","k":["42","42 l","42 lít"],"t":2,"n":11},
+        {"q":"Cây xanh dùng khí nào trong không khí để quang hợp?","w":"Carbon dioxide (CO₂)","k":["CO2","CO₂","carbon dioxide","khí carbon dioxide","khí CO2","khí CO₂","cacbon đioxit","khí cacbonic"],"t":2,"n":12},
+        {"q":"Bữa sáng có trứng và rau. Chọn bánh mì hay dầu ăn để bổ sung nguồn tinh bột.","w":"Bánh mì","k":["bánh mì","bánh mỳ"],"t":2,"n":13},
+        {"q":"Nếu hết bánh mì, nêu một thực phẩm khác có thể thay thế để cung cấp tinh bột.","w":"Có thể thay bằng cơm, khoai lang, ngô hoặc một thực phẩm giàu tinh bột khác.","k":[],"t":2,"n":14},
+        {"q":"Từ một tế bào mẹ hình thành hai tế bào con. Hiện tượng này gọi là gì?","w":"Phân chia tế bào (sinh sản của tế bào)","k":["phân chia","phân chia tế bào","sự phân chia tế bào","sự phân chia","sinh sản tế bào","sinh sản của tế bào","sự sinh sản của tế bào","phân bào"],"t":2,"n":15},
+        {"q":"Trong ba dụng cụ cân, nhiệt kế và thước, dụng cụ nào dùng đo nhiệt độ?","w":"Nhiệt kế","k":["nhiệt kế"],"t":2,"n":16},
+        {"q":"Số đo 28 °C được đọc như thế nào? (Viết bằng chữ.)","w":"Hai mươi tám độ Celsius (hai mươi tám độ C).","k":[],"t":2,"n":17},
+        {"q":"Một mẫu 50 L không khí có khoảng 10,5 L oxygen. Oxygen chiếm bao nhiêu phần trăm thể tích?","w":"21%. Lấy 10,5 : 50 × 100 = 21.","k":["21","21%"],"t":2,"n":18},
+        {"q":"Nêu một cách giảm khí thải khi nhiều học sinh cùng đi một tuyến đường đến trường.","w":"Có thể đi chung xe buýt, đi xe đạp hoặc đi bộ nếu điều kiện phù hợp. Nhờ đó giảm số xe chạy bằng nhiên liệu.","k":[],"t":2,"n":19},
+        {"q":"Mâm cơm có cơm, thịt và dầu ăn. Nên thêm rau cải hay thêm cơm để tăng nguồn vitamin và chất khoáng?","w":"Rau cải","k":["rau cải","rau","thêm rau cải"],"t":2,"n":20},
+        {"q":"Chọn một món tráng miệng từ quả tươi để bổ sung vitamin và chất khoáng.","w":"Ví dụ, chọn cam, ổi hoặc đu đủ chín. Các loại quả tươi khác giàu vitamin và chất khoáng cũng phù hợp.","k":[],"t":2,"n":21},
+        {"q":"Một cây con lớn lên nhờ từng tế bào lớn hơn và số tế bào tăng. Quá trình nào làm tăng số lượng tế bào?","w":"Phân chia tế bào","k":["phân chia","sự phân chia","sự phân chia tế bào","phân bào","sinh sản tế bào","sinh sản của tế bào","sự sinh sản của tế bào"],"t":2,"n":22},
+        {"q":"Kể tên một loại nhiệt kế dùng để đo thân nhiệt.","w":"Ví dụ, nhiệt kế y tế điện tử hoặc nhiệt kế hồng ngoại đo thân nhiệt.","k":[],"t":2,"n":23},
+        {"q":"Trong 100 phần thể tích không khí có 78 phần nitrogen và 1 phần các khí còn lại ngoài nitrogen và oxygen. Oxygen chiếm bao nhiêu phần trăm?","w":"21%. Lấy 100% − 78% − 1% = 21%.","k":["21","21%"],"t":2,"n":24},
+        {"q":"Ngoài việc cung cấp khí cho sinh vật, không khí giúp hạn chế biến động nhiệt độ trên Trái Đất. Đó là vai trò gì?","w":"Điều hòa nhiệt độ, góp phần điều hòa khí hậu trên Trái Đất.","k":[],"t":2,"n":25},
+        {"q":"Bữa ăn có cơm, cá hấp và rau luộc. Muốn thêm nguồn lipid khi trộn rau, em chọn dầu thực vật hay đường?","w":"Dầu thực vật","k":["dầu thực vật","dầu ăn","dầu"],"t":2,"n":26},
+        {"q":"Ngoài dự trữ năng lượng, lipid còn giúp cơ thể ứng phó với thời tiết lạnh như thế nào?","w":"Lớp mỡ dưới da giúp cách nhiệt, hạn chế mất nhiệt và giữ ấm cơ thể.","k":[],"t":2,"n":27},
+        {"q":"Ở người trưởng thành, tế bào da mới vẫn được tạo ra nhờ quá trình nào?","w":"Phân chia tế bào","k":["phân chia","sự phân chia tế bào","phân bào","nguyên phân","sinh sản tế bào","sinh sản của tế bào","sự sinh sản của tế bào"],"t":2,"n":28},
+        {"q":"Nếu cơ thể đã ngừng cao lên, việc tạo tế bào da mới còn có ích gì?","w":"Tế bào mới thay thế tế bào da già, chết hoặc bị tổn thương, giúp phục hồi và bảo vệ da.","k":[],"t":2,"n":29}
+      ],
+      [
+        {"q":"Trong các quá trình sau, quá trình nào thể hiện tính chất vật lí, quá trình nào thể hiện tính chất hóa học?\n(1) Vôi sống tác dụng với nước tạo thành vôi tôi.\n(2) Một muối phản ứng với dung dịch base tạo ra muối mới và base mới.\n(3) Nước sôi ở 100 °C dưới áp suất 1 atm.\n(4) Hòa tan đường vào nước.","w":"Vật lí gồm (3) và (4). Nước chuyển thể, đường tan trong nước, không tạo chất mới.\nHóa học gồm (1) và (2) vì có chất mới tạo thành, chẳng hạn vôi sống chuyển thành vôi tôi.","t":3,"n":1},
+        {"q":"Ở góc sân có cây phượng đang ra hoa và một chiếc ghế gỗ.\nXếp từng vật thể vào nhóm tự nhiên hoặc nhân tạo?","w":"Cây phượng là vật thể tự nhiên. Ghế gỗ là vật thể nhân tạo vì do con người chế tạo, dù gỗ có nguồn gốc tự nhiên.","t":3,"n":2},
+        {"q":"Nêu khái niệm sự bay hơi và sự ngưng tụ.\nMột chai nước lạnh đậy kín, bên ngoài đã lau khô. Sau vài phút, mặt ngoài chai lại có giọt nước. Nước này từ đâu đến và vì sao xuất hiện?","w":"Bay hơi là quá trình chất lỏng chuyển thành hơi ở bề mặt. Ngưng tụ là quá trình chất khí chuyển thành chất lỏng.\nHơi nước trong không khí gặp mặt chai lạnh, bị làm lạnh và ngưng tụ thành giọt. Nước không thấm từ trong chai ra.","t":3,"n":3},
+        {"q":"Thế nào là sự nóng chảy và sự đông đặc?\nMinh đặt một viên nước đá lên đĩa trong phòng ấm. Một lúc sau, trên đĩa chỉ còn nước. Giải thích hiện tượng.","w":"Nóng chảy là sự chuyển từ thể rắn sang thể lỏng. Đông đặc là sự chuyển từ thể lỏng sang thể rắn.\nViên nước đá nhận nhiệt từ môi trường ấm, nóng chảy dần thành nước lỏng.","t":3,"n":4},
+        {"q":"Lan hòa tan hết một thìa đường vào nước ở cốc A. Ở cốc B, Lan khuấy cát sạch với nước.\na) Xác định chất tan, dung môi và dung dịch trong cốc A.\nb) Một bạn cho rằng sau khi khuấy, cả hai cốc đều chứa hỗn hợp đồng nhất. Em hãy nhận xét và giải thích cho từng cốc.","w":"a) Đường là chất tan, nước là dung môi, nước đường là dung dịch.\nb) Nhận xét chưa đúng. Cốc A đồng nhất vì đường tan hết. Cốc B không đồng nhất vì cát không tan và có thể lắng xuống.","t":3,"n":5},
+        {"q":"Cốc A chứa nước phù sa có hạt đất lơ lửng. Cốc B chứa dầu ăn và nước vừa lắc mạnh, có nhiều giọt dầu nhỏ phân tán trong nước.\na) Xác định loại hỗn hợp ở cốc A là huyền phù hay nhũ tương. Giải thích.\nb) Một bạn xếp cốc B cùng loại với cốc A vì cả hai đều đục. Em có đồng ý không? Nêu căn cứ.","w":"a) Cốc A là huyền phù vì có hạt đất rắn không tan lơ lửng trong nước.\nb) Không đồng ý. Cốc B là nhũ tương vì các giọt dầu lỏng phân tán trong nước. Cần xét chất phân tán là rắn hay lỏng, không chỉ dựa vào độ đục.","t":3,"n":6},
+        {"q":"Ba cốc chứa nước muối đã tan hoàn toàn (A), nước có bột đất lơ lửng (B) và nước có các giọt dầu nhỏ vừa được phân tán bằng cách lắc (C).\na) Cốc nào chứa dung dịch?\nb) Một bạn gọi cả B và C là huyền phù. Bạn gọi đúng chưa? Giải thích?","w":"a) Cốc A chứa dung dịch vì muối tan hoàn toàn trong nước.\nb) Bạn chỉ đúng với B. B là huyền phù vì có hạt đất rắn lơ lửng. C là nhũ tương vì có giọt dầu lỏng phân tán trong nước.","t":3,"n":7}
+      ]
+    ];
+
+    // =========================================================================
+    // TRẠNG THÁI & TIỆN ÍCH CHẤM ĐIỂM
+    // =========================================================================
+    const GROUP_INFO = [
+      { id: 0, name: "Trắc nghiệm nhiều lựa chọn", desc: "Chọn 1 đáp án đúng nhất trong 4 phương án A, B, C, D." },
+      { id: 1, name: "Đúng / Sai", desc: "Xác định tính Đúng (Đ) hoặc Sai (S) cho từng ý phát biểu." },
+      { id: 2, name: "Trả lời ngắn", desc: "Điền từ, số hoặc tự đánh giá với các câu mở." },
+      { id: 3, name: "Tự luận", desc: "Trình bày câu trả lời, xem hướng dẫn và tự đối chiếu." }
+    ];
+
+    const STORAGE_KEY = "khtn6_best_scores_v1";
+    const STUDENT_STORAGE_KEY = "khtn6_student_info_v1";
+
+    function loadStudentInfo() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STUDENT_STORAGE_KEY) || "null");
+        if (raw && raw.name && raw.className) return raw;
+      } catch (e) {}
+      return null;
+    }
+
+    function saveStudentInfo(name, className) {
+      const info = { name: name.trim(), className: className.trim() };
+      try {
+        localStorage.setItem(STUDENT_STORAGE_KEY, JSON.stringify(info));
+      } catch (e) {}
+      return info;
+    }
+
+    function loadBestScores() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveBestScore(key, score, total) {
+      const best = loadBestScores();
+      const prev = best[key];
+      if (!prev || score > prev.score) {
+        best[key] = { score, total };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(best));
+        } catch (e) {}
+      }
+    }
+
+    function normalizeShort(str) {
+      return String(str || "")
+        .trim()
+        .toLowerCase()
+        .replace(/₂/g, "2")
+        .replace(/℃/g, "°c")
+        .replace(/\s+/g, " ");
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderRulerSvg() {
+      return `
+        <div class="ruler-gallery">
+          <div class="ruler-gallery-title">Hình minh họa các loại thước đo độ dài</div>
+          <div class="ruler-grid">
+            <div class="ruler-item">
+              <svg width="220" height="64" viewBox="0 0 220 64" aria-label="Thước kẻ">
+                <rect x="10" y="16" width="200" height="32" rx="4" fill="#FEF08A" stroke="#10265C" stroke-width="2" />
+                <line x1="20" y1="16" x2="20" y2="30" stroke="#10265C" stroke-width="2" />
+                <line x1="40" y1="16" x2="40" y2="25" stroke="#10265C" stroke-width="1.5" />
+                <line x1="60" y1="16" x2="60" y2="30" stroke="#10265C" stroke-width="2" />
+                <line x1="80" y1="16" x2="80" y2="25" stroke="#10265C" stroke-width="1.5" />
+                <line x1="100" y1="16" x2="100" y2="30" stroke="#10265C" stroke-width="2" />
+                <line x1="120" y1="16" x2="120" y2="25" stroke="#10265C" stroke-width="1.5" />
+                <line x1="140" y1="16" x2="140" y2="30" stroke="#10265C" stroke-width="2" />
+                <line x1="160" y1="16" x2="160" y2="25" stroke="#10265C" stroke-width="1.5" />
+                <line x1="180" y1="16" x2="180" y2="30" stroke="#10265C" stroke-width="2" />
+                <line x1="200" y1="16" x2="200" y2="25" stroke="#10265C" stroke-width="1.5" />
+                <text x="17" y="42" font-size="10" font-weight="bold" fill="#10265C">0</text>
+                <text x="57" y="42" font-size="10" font-weight="bold" fill="#10265C">1</text>
+                <text x="97" y="42" font-size="10" font-weight="bold" fill="#10265C">2</text>
+                <text x="137" y="42" font-size="10" font-weight="bold" fill="#10265C">3</text>
+                <text x="177" y="42" font-size="10" font-weight="bold" fill="#10265C">4 cm</text>
+              </svg>
+              <span class="ruler-label">1. Thước kẻ</span>
+            </div>
+            <div class="ruler-item">
+              <svg width="220" height="64" viewBox="0 0 220 64" aria-label="Thước cuộn">
+                <rect x="24" y="14" width="44" height="40" rx="10" fill="#B31059" stroke="#10265C" stroke-width="2" />
+                <circle cx="46" cy="34" r="10" fill="#FFC400" stroke="#10265C" stroke-width="2" />
+                <path d="M68 42 L195 42 L202 36 L202 48 L195 48 L68 48 Z" fill="#FDE047" stroke="#10265C" stroke-width="2" />
+                <line x1="90" y1="42" x2="90" y2="46" stroke="#10265C" stroke-width="1.5" />
+                <line x1="115" y1="42" x2="115" y2="46" stroke="#10265C" stroke-width="1.5" />
+                <line x1="140" y1="42" x2="140" y2="46" stroke="#10265C" stroke-width="1.5" />
+                <line x1="165" y1="42" x2="165" y2="46" stroke="#10265C" stroke-width="1.5" />
+              </svg>
+              <span class="ruler-label">2. Thước cuộn</span>
+            </div>
+            <div class="ruler-item">
+              <svg width="220" height="64" viewBox="0 0 220 64" aria-label="Thước dây">
+                <path d="M25 42 C55 12, 105 56, 145 24 C168 8, 185 32, 200 28" fill="none" stroke="#FFC400" stroke-width="14" stroke-linecap="round" />
+                <path d="M25 42 C55 12, 105 56, 145 24 C168 8, 185 32, 200 28" fill="none" stroke="#10265C" stroke-width="2" stroke-dasharray="4 6" />
+              </svg>
+              <span class="ruler-label">3. Thước dây</span>
+            </div>
+            <div class="ruler-item">
+              <svg width="220" height="64" viewBox="0 0 220 64" aria-label="Thước kẹp">
+                <rect x="28" y="22" width="175" height="14" rx="2" fill="#CBD5E1" stroke="#10265C" stroke-width="2" />
+                <polygon points="28,10 38,10 38,54 28,44" fill="#94A3B8" stroke="#10265C" stroke-width="2" />
+                <polygon points="78,10 88,10 88,54 78,44" fill="#64748B" stroke="#10265C" stroke-width="2" />
+                <rect x="74" y="19" width="36" height="20" rx="2" fill="#E2E8F0" stroke="#10265C" stroke-width="2" />
+              </svg>
+              <span class="ruler-label">4. Thước kẹp</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // BỘ ĐIỀU KHIỂN ỨNG DỤNG
+    // =========================================================================
+    const savedStudent = loadStudentInfo();
+    const state = {
+      student: savedStudent,
+      loginName: savedStudent ? savedStudent.name : "",
+      loginClass: savedStudent ? savedStudent.className : "",
+      loginError: "",
+      view: savedStudent ? "home" : "login",
+      modeKey: "",
+      modeTitle: "",
+      questions: [],
+      index: 0,
+      checked: false,
+      isCorrect: null,
+      selfRated: null,
+      selectedMcq: null,
+      selectedTf: [],
+      shortAnswer: "",
+      essayAnswer: "",
+      results: []
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function submitStudentInfo(e) {
+      if (e) e.preventDefault();
+      const name = state.loginName.trim();
+      const className = state.loginClass.trim();
+      if (!name || !className) {
+        state.loginError = "Em vui lòng nhập đầy đủ cả Họ và tên và Lớp trước khi vào học nhé!";
+        render();
+        return;
+      }
+      state.loginError = "";
+      state.student = saveStudentInfo(name, className);
+      state.view = "home";
+      render();
+    }
+
+    function openEditStudent() {
+      if (state.view === "quiz" && state.results.length > 0 && state.index < state.questions.length) {
+        if (!window.confirm("Bạn đang làm dở bài luyện tập. Bạn có chắc muốn thoát để đổi thông tin học sinh?")) {
+          return;
+        }
+      }
+      state.loginName = state.student ? state.student.name : "";
+      state.loginClass = state.student ? state.student.className : "";
+      state.loginError = "";
+      state.view = "login";
+      render();
+    }
+
+    function resetQuestionInputs(q) {
+      state.checked = false;
+      state.isCorrect = null;
+      state.selfRated = null;
+      state.selectedMcq = null;
+      state.selectedTf = q && q.t === 1 ? new Array(q.o.length).fill(null) : [];
+      state.shortAnswer = "";
+      state.essayAnswer = "";
+    }
+
+    function startSession(modeKey, modeTitle, questionList) {
+      if (!state.student) {
+        state.view = "login";
+        render();
+        return;
+      }
+      state.view = "quiz";
+      state.modeKey = modeKey;
+      state.modeTitle = modeTitle;
+      state.questions = questionList;
+      state.index = 0;
+      state.results = [];
+      resetQuestionInputs(questionList[0]);
+      render();
+    }
+
+    function startRandom15() {
+      const all = RAW_DATA.flat();
+      const picked = shuffle(all).slice(0, 15);
+      startSession("random15", "Lượt 15 câu ngẫu nhiên", picked);
+    }
+
+    function startGroup(groupId) {
+      const info = GROUP_INFO.find(g => g.id === groupId);
+      const list = RAW_DATA[groupId] || [];
+      startSession(`group_${groupId}`, info ? info.name : "Luyện tập nhóm", list);
+    }
+
+    function retryWrongQuestions() {
+      const wrongQs = state.results.filter(r => !r.correct).map(r => r.question);
+      if (wrongQs.length === 0) return;
+      startSession("retry_wrong", "Luyện lại các câu chưa đúng", wrongQs);
+    }
+
+    function goHome() {
+      if (state.view === "quiz" && state.results.length > 0 && state.index < state.questions.length) {
+        if (!window.confirm("Bạn đang làm dở bài luyện tập. Bạn có chắc muốn quay về trang chủ?")) {
+          return;
+        }
+      }
+      state.view = "home";
+      render();
+    }
+
+    function canCheckCurrent() {
+      const q = state.questions[state.index];
+      if (!q) return false;
+      if (q.t === 0) return state.selectedMcq !== null;
+      if (q.t === 1) return state.selectedTf.length === q.o.length && state.selectedTf.every(v => v === "Đ" || v === "S");
+      if (q.t === 2) {
+        const isOpen = !Array.isArray(q.k) || q.k.length === 0;
+        return isOpen ? true : state.shortAnswer.trim().length > 0;
+      }
+      if (q.t === 3) return true;
+      return false;
+    }
+
+    function checkCurrentQuestion() {
+      const q = state.questions[state.index];
+      if (!q || state.checked) return;
+
+      state.checked = true;
+      if (q.t === 0) {
+        state.isCorrect = state.selectedMcq === q.k;
+      } else if (q.t === 1) {
+        const userStr = state.selectedTf.join("");
+        state.isCorrect = userStr === q.k;
+      } else if (q.t === 2) {
+        const isOpen = !Array.isArray(q.k) || q.k.length === 0;
+        if (isOpen) {
+          state.isCorrect = null;
+        } else {
+          const normUser = normalizeShort(state.shortAnswer);
+          state.isCorrect = q.k.some(ans => normalizeShort(ans) === normUser);
+        }
+      } else if (q.t === 3) {
+        state.isCorrect = null;
+      }
+      render();
+    }
+
+    function setSelfRate(val) {
+      state.selfRated = val;
+      state.isCorrect = val;
+      render();
+    }
+
+    function nextQuestion() {
+      const q = state.questions[state.index];
+      if (!state.checked) return;
+      if (state.isCorrect === null && state.selfRated === null) return;
+
+      state.results.push({
+        question: q,
+        correct: Boolean(state.isCorrect)
+      });
+
+      if (state.index + 1 < state.questions.length) {
+        state.index += 1;
+        resetQuestionInputs(state.questions[state.index]);
+      } else {
+        const correctCount = state.results.filter(r => r.correct).length;
+        if (state.modeKey && state.modeKey !== "retry_wrong") {
+          saveBestScore(state.modeKey, correctCount, state.questions.length);
+        }
+        state.view = "summary";
+      }
+      render();
+    }
+
+    function selectMcq(idx) {
+      if (state.checked) return;
+      state.selectedMcq = idx;
+      render();
+    }
+
+    function selectTf(rowIdx, val) {
+      if (state.checked) return;
+      state.selectedTf[rowIdx] = val;
+      render();
+    }
+
+    // =========================================================================
+    // RENDER GIAO DIỆN
+    // =========================================================================
+    function renderLogin() {
+      return `
+        <div class="login-card">
+          <h2>Thông tin học sinh</h2>
+          <p>Em hãy điền đầy đủ Họ tên và Lớp để bắt đầu ôn tập môn Khoa học tự nhiên 6.</p>
+          <form onsubmit="submitStudentInfo(event)">
+            <div class="form-group">
+              <label class="form-label" for="inp-student-name">Họ và tên học sinh *</label>
+              <input
+                id="inp-student-name"
+                type="text"
+                class="form-control"
+                placeholder="Ví dụ: Nguyễn Minh Anh"
+                value="${escapeHtml(state.loginName)}"
+                oninput="state.loginName = this.value"
+                autofocus
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inp-student-class">Lớp *</label>
+              <input
+                id="inp-student-class"
+                type="text"
+                class="form-control"
+                placeholder="Ví dụ: 6A1"
+                value="${escapeHtml(state.loginClass)}"
+                oninput="state.loginClass = this.value"
+              />
+            </div>
+            ${state.loginError ? `<div class="form-error">${escapeHtml(state.loginError)}</div>` : ""}
+            <button type="submit" class="btn btn-gold" style="width: 100%;">Vào lớp ôn tập →</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function renderHome() {
+      const best = loadBestScores();
+      const randBest = best["random15"];
+      const studentGreeting = state.student
+        ? `<div style="margin-bottom: 6px; font-weight: 800; color: #B31059;">Chào em ${escapeHtml(state.student.name)} — Lớp ${escapeHtml(state.student.className)}!</div>`
+        : "";
+
+      const cardsHtml = GROUP_INFO.map(g => {
+        const total = (RAW_DATA[g.id] || []).length;
+        const gBest = best[`group_${g.id}`];
+        const pct = gBest ? Math.round((gBest.score / gBest.total) * 100) : 0;
+        return `
+          <div class="group-card">
+            <div>
+              <div class="group-top">
+                <div>
+                  <div class="group-title">${escapeHtml(g.name)}</div>
+                  <div class="group-sub">${escapeHtml(g.desc)}</div>
+                </div>
+                <span class="score-pill">${gBest ? `${gBest.score}/${gBest.total} điểm` : `${total} câu`}</span>
+              </div>
+              <div style="margin-top: 14px;">
+                <div class="progress-track">
+                  <div class="progress-bar" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <button class="btn btn-white" style="width: 100%;" onclick="startGroup(${g.id})">
+                Luyện tập nhóm này (${total} câu)
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <section class="hero">
+          <div>
+            ${studentGreeting}
+            <h1>Ôn tập Khoa học tự nhiên 6</h1>
+            <p>
+              Luyện tập ngoại tuyến đầy đủ 4 dạng bài: Trắc nghiệm nhiều lựa chọn, Đúng / Sai, Trả lời ngắn và Tự luận.
+              ${randBest ? `<br><strong style="color: #B31059;">Thành tích lượt 15 câu cao nhất: ${randBest.score}/${randBest.total} câu đúng.</strong>` : ""}
+            </p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-gold" onclick="startRandom15()">Lượt 15 câu ngẫu nhiên</button>
+            <button class="btn btn-outline" onclick="openEditStudent()">Đổi họ tên / lớp</button>
+          </div>
+        </section>
+
+        <div class="groups-grid">
+          ${cardsHtml}
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const q = state.questions[state.index];
+      const total = state.questions.length;
+      const pct = Math.round(((state.index + (state.checked ? 1 : 0)) / total) * 100);
+      const groupInfo = GROUP_INFO.find(g => g.id === q.t);
+      const letters = ["A", "B", "C", "D"];
+
+      let bodyHtml = "";
+
+      if (q.t === 0) {
+        bodyHtml = `
+          <div class="options-grid">
+            ${q.o.map((opt, idx) => {
+              let cls = "opt-btn";
+              if (state.checked) {
+                if (idx === q.k) cls += " correct";
+                else if (idx === state.selectedMcq) cls += " wrong";
+              } else if (idx === state.selectedMcq) {
+                cls += " selected";
+              }
+              return `
+                <button class="${cls}" ${state.checked ? "disabled" : ""} onclick="selectMcq(${idx})">
+                  <span class="opt-key">${letters[idx]}</span>
+                  <span>${escapeHtml(opt)}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (q.t === 1) {
+        const subLetters = ["a", "b", "c", "d"];
+        bodyHtml = `
+          <div class="tf-list">
+            ${q.o.map((stmt, idx) => {
+              const userVal = state.selectedTf[idx];
+              const ansVal = q.k[idx];
+              let rowCls = "tf-row";
+              if (state.checked) {
+                rowCls += userVal === ansVal ? " correct" : " wrong";
+              }
+              return `
+                <div class="${rowCls}">
+                  <div><strong>${subLetters[idx]})</strong> ${escapeHtml(stmt)}</div>
+                  <div class="tf-btns">
+                    <button
+                      type="button"
+                      class="tf-choice ${userVal === "Đ" ? "active" : ""}"
+                      ${state.checked ? "disabled" : ""}
+                      onclick="selectTf(${idx}, 'Đ')"
+                    >Đúng</button>
+                    <button
+                      type="button"
+                      class="tf-choice ${userVal === "S" ? "active" : ""}"
+                      ${state.checked ? "disabled" : ""}
+                      onclick="selectTf(${idx}, 'S')"
+                    >Sai</button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (q.t === 2) {
+        const isOpen = !Array.isArray(q.k) || q.k.length === 0;
+        bodyHtml = `
+          <div>
+            <input
+              type="text"
+              class="short-input"
+              placeholder="${isOpen ? "Nhập câu trả lời của em (hoặc bấm Kiểm tra để xem gợi ý)..." : "Nhập đáp án ngắn gọn..."}"
+              value="${escapeHtml(state.shortAnswer)}"
+              ${state.checked ? "disabled" : ""}
+              oninput="state.shortAnswer = this.value; updateCheckBtn();"
+            />
+          </div>
+        `;
+      } else if (q.t === 3) {
+        bodyHtml = `
+          <div>
+            <textarea
+              class="essay-input"
+              placeholder="Em có thể gõ dàn ý trả lời tại đây hoặc làm ra giấy rồi bấm Xem hướng dẫn..."
+              ${state.checked ? "disabled" : ""}
+              oninput="state.essayAnswer = this.value"
+            >${escapeHtml(state.essayAnswer)}</textarea>
+          </div>
+        `;
+      }
+
+      let feedbackHtml = "";
+      if (state.checked) {
+        const isSelfEval = q.t === 3 || (q.t === 2 && (!Array.isArray(q.k) || q.k.length === 0));
+        if (isSelfEval) {
+          feedbackHtml = `
+            <div class="feedback guide">
+              <div style="font-weight: 800; margin-bottom: 6px;">Gợi ý &amp; Đáp án chuẩn:</div>
+              <div>${escapeHtml(q.w)}</div>
+              <div class="self-rate">
+                <strong>Em tự đối chiếu bài làm của mình:</strong>
+                <button
+                  type="button"
+                  class="btn btn-sm ${state.selfRated === true ? "btn-gold" : "btn-outline"}"
+                  onclick="setSelfRate(true)"
+                >Em làm đúng (+1 điểm)</button>
+                <button
+                  type="button"
+                  class="btn btn-sm ${state.selfRated === false ? "btn-white" : "btn-outline"}"
+                  onclick="setSelfRate(false)"
+                >Chưa chính xác (0 điểm)</button>
+              </div>
+            </div>
+          `;
+        } else {
+          let rightText = "";
+          if (q.t === 0) rightText = `Đáp án đúng: ${letters[q.k]}. ${q.o[q.k]}`;
+          else if (q.t === 1) rightText = `Đáp án đúng: ${q.k.split("").map((c, i) => `${["a","b","c","d"][i]}) ${c === "Đ" ? "Đúng" : "Sai"}`).join(" • ")}`;
+          else if (q.t === 2) rightText = `Đáp án chấp nhận: ${q.k.join(" / ")}`;
+
+          feedbackHtml = `
+            <div class="feedback ${state.isCorrect ? "ok" : "err"}">
+              <div style="font-weight: 900; margin-bottom: 6px;">
+                ${state.isCorrect ? "Chính xác! (+1 điểm)" : "Chưa chính xác!"}
+              </div>
+              <div style="font-weight: 700; margin-bottom: 6px;">${escapeHtml(rightText)}</div>
+              <div><strong>Giải thích:</strong> ${escapeHtml(q.w)}</div>
+            </div>
+          `;
+        }
+      }
+
+      const canProceed = state.checked && (state.isCorrect !== null || state.selfRated !== null);
+
+      return `
+        <div class="quiz-box">
+          <div class="quiz-meta">
+            <span class="tag">${escapeHtml(groupInfo ? groupInfo.name : "")}</span>
+            <span style="font-weight: 800; color: #10265C;">Câu ${state.index + 1} / ${total}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar" style="width: ${pct}%"></div>
+          </div>
+
+          <div class="q-text">${escapeHtml(q.q)}</div>
+          ${q.img ? renderRulerSvg() : ""}
+          ${bodyHtml}
+          ${feedbackHtml}
+
+          <div class="quiz-footer">
+            <button type="button" class="btn btn-outline" onclick="goHome()">← Về trang chủ</button>
+            ${
+              !state.checked
+                ? `<button id="btn-check" type="button" class="btn btn-gold" ${canCheckCurrent() ? "" : "disabled"} onclick="checkCurrentQuestion()">
+                    ${q.t === 3 ? "Xem hướng dẫn chấm" : "Kiểm tra đáp án"}
+                  </button>`
+                : `<button type="button" class="btn btn-white" ${canProceed ? "" : "disabled"} onclick="nextQuestion()">
+                    ${state.index + 1 < total ? "Câu tiếp theo →" : "Xem kết quả tổng kết"}
+                  </button>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSummary() {
+      const total = state.questions.length;
+      const correctCount = state.results.filter(r => r.correct).length;
+      const wrongCount = total - correctCount;
+      const studentLine = state.student
+        ? `<div style="font-size: 17px; font-weight: 800; color: #10265C; margin-top: 8px;">Học sinh: ${escapeHtml(state.student.name)} • Lớp: ${escapeHtml(state.student.className)}</div>`
+        : "";
+
+      return `
+        <div class="summary-card">
+          <span class="tag">${escapeHtml(state.modeTitle)}</span>
+          ${studentLine}
+          <div class="summary-score">${correctCount} / ${total}</div>
+          <p style="font-size: 19px; font-weight: 700; color: #10265C;">
+            ${wrongCount === 0 ? "Xuất sắc! Em đã hoàn thành đúng toàn bộ câu hỏi." : `Em làm đúng ${correctCount} câu và còn ${wrongCount} câu cần luyện lại.`}
+          </p>
+          <div class="summary-actions">
+            ${wrongCount > 0 ? `<button class="btn btn-gold" onclick="retryWrongQuestions()">Luyện lại ${wrongCount} câu sai</button>` : ""}
+            <button class="btn btn-white" onclick="startRandom15()">Lượt 15 câu ngẫu nhiên mới</button>
+            <button class="btn btn-outline" onclick="goHome()">Về trang chủ</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateCheckBtn() {
+      const btn = document.getElementById("btn-check");
+      if (btn) btn.disabled = !canCheckCurrent();
+    }
+
+    window.selectMcq = selectMcq;
+    window.selectTf = selectTf;
+    window.checkCurrentQuestion = checkCurrentQuestion;
+    window.setSelfRate = setSelfRate;
+    window.nextQuestion = nextQuestion;
+    window.startRandom15 = startRandom15;
+    window.startGroup = startGroup;
+    window.retryWrongQuestions = retryWrongQuestions;
+    window.goHome = goHome;
+    window.submitStudentInfo = submitStudentInfo;
+    window.openEditStudent = openEditStudent;
+    window.updateCheckBtn = updateCheckBtn;
+
+    function render() {
+      const root = document.getElementById("root");
+      let content = "";
+      if (state.view === "login") content = renderLogin();
+      else if (state.view === "home") content = renderHome();
+      else if (state.view === "quiz") content = renderQuiz();
+      else content = renderSummary();
+
+      const headerRight = state.student
+        ? `
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span class="student-chip">${escapeHtml(state.student.name)} • ${escapeHtml(state.student.className)}</span>
+            ${state.view !== "home" && state.view !== "login" ? `<button class="btn btn-outline btn-sm" onclick="goHome()">Trang chủ</button>` : ""}
+          </div>
+        `
+        : "";
+
+      root.innerHTML = `
+        <header class="topbar">
+          <div class="topbar-inner">
+            <button class="brand" onclick="${state.student ? "goHome()" : ""}">
+              <span class="brand-badge">KHTN 6</span>
+              <span>Ôn tập Khoa học tự nhiên 6</span>
+            </button>
+            ${headerRight}
+          </div>
+        </header>
+        <main class="container">
+          ${content}
+        </main>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>
